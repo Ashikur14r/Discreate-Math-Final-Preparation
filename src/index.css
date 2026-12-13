@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f2e8;
+  --color-paper-deep: #efe9db;
+  --color-surface: #fffcf6;
+  --color-ink: #17251f;
+  --color-ink-soft: #3c4b43;
+  --color-muted: #6e786e;
+  --color-line: #e2d9c8;
+  --color-line-soft: #ece5d8;
+  --color-forest: #1f4438;
+  --color-forest-deep: #12291f;
+  --color-sage: #e6ecdd;
+  --color-sage-deep: #cddcc2;
+  --color-gold: #c4973c;
+  --color-gold-soft: #f4e8ca;
+  --color-clay: #af5a3d;
+  --color-clay-soft: #f6e2d9;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow-card: 0 1px 2px rgba(23, 37, 31, 0.04), 0 12px 30px -18px rgba(23, 37, 31, 0.22);
+  --shadow-lift: 0 2px 4px rgba(23, 37, 31, 0.05), 0 22px 46px -24px rgba(23, 37, 31, 0.3);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Warm paper grain / light */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 12% -10%, rgba(196, 151, 60, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 100% 0%, rgba(31, 68, 56, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 110%, rgba(175, 90, 61, 0.06), transparent 60%);
+}
+
+::selection {
+  background: #dce7c8;
+  color: #17251f;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cfc4ae transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d3c8b2;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+:focus-visible {
+  outline: 2px solid #1f4438;
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.formula {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: #f3eee2;
+  border: 1px solid #e6ddcb;
+  border-radius: 6px;
+  padding: 0.12rem 0.38rem;
+  color: #14352b;
+  white-space: nowrap;
+}
+
+.mathblock {
+  font-family: var(--font-mono);
+  background:
+    linear-gradient(180deg, #fbf8f0 0%, #f5f0e4 100%);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-gold);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  color: #17382d;
+  font-size: 0.92rem;
+  line-height: 1.9;
+}
+
+/* Decorative dotted grid used on dark panels */
+.dot-grid {
+  background-image: radial-gradient(rgba(246, 242, 232, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(31, 68, 56, 0.07) 31px,
+    rgba(31, 68, 56, 0.07) 32px
+  );
+}
+
+.answer-prose p {
+  margin-bottom: 0.6rem;
+}
+.answer-prose p:last-child {
+  margin-bottom: 0;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.animate-soft {
+  animation: softPulse 3s ease-in-out infinite;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
