@@ -37,6 +37,11 @@ export const mathTopics: Topic[] = [
             text: "Classical rule: P(A) = number of favourable outcomes / number of equally likely outcomes = |A| / |S|.\nAxioms: 0 ≤ P(A) ≤ 1, P(S) = 1, P(∅) = 0.",
           },
           {
+            t: "diagram",
+            name: "vennKingHeart",
+            caption: "A Venn diagram makes inclusion–exclusion visible: the King of hearts lies in both events, so it is counted twice and must be subtracted once. In conditional card questions, the same habit applies — reduce the denominator to the given event, then count the overlap only once.",
+          },
+          {
             t: "formula",
             text: "Complement: P(A′) = 1 − P(A).\nAddition: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).\nMutually exclusive: P(A ∩ B) = 0.",
           },
@@ -52,6 +57,11 @@ export const mathTopics: Topic[] = [
         id: "conditional-independence",
         title: "2. Conditional probability and independence",
         blocks: [
+          {
+            t: "diagram",
+            name: "probTreeCards",
+            caption: "The same card problem with and without replacement. Follow a branch and multiply; add the branches that produce the event. Without replacement the second denominator is 11 — this is exactly where 8/33 comes from.",
+          },
           {
             t: "formula",
             text: "P(A | B) = P(A ∩ B) / P(B), provided P(B) > 0.\nMultiplication rule: P(A ∩ B) = P(A | B) · P(B).\nIndependent: P(A ∩ B) = P(A) · P(B), equivalently P(A | B) = P(A).",
@@ -93,6 +103,11 @@ export const mathTopics: Topic[] = [
         title: "3. The worked examples the paper repeats",
         blocks: [
           {
+            t: "diagram",
+            name: "diceSumGrid",
+            caption: "The 6 × 6 grid is the sample space. Green cells are X < 7; the main diagonal is X = 7. Count cells — never assume the sums are equally likely. This one picture answers Q7(a) and explains the 1,2,3,4,5,6,5,4,3,2,1 distribution.",
+          },
+          {
             t: "example",
             title: "Random variable: sum of two dice",
             q: "Consider rolling two dice. Define a random variable representing the sum, and determine the event where the sum is less than 7.",
@@ -115,6 +130,11 @@ export const mathTopics: Topic[] = [
             caption: "Probability distribution of X. The counts are symmetric and add to 36.",
           },
           {
+            t: "diagram",
+            name: "probTreeCoins",
+            caption: "A two-level probability tree for two coins and a die. There are 24 leaves, each with probability 1/24. The paper’s Q7(b) is read directly off these branches: HH & odd = 3/24, same coins & prime = 6/24.",
+          },
+          {
             t: "example",
             title: "Two coins and a die",
             q: "Toss two coins and roll a die. Find P(head–head and an odd die) and P(same outcome on both coins and a prime die).",
@@ -125,6 +145,11 @@ export const mathTopics: Topic[] = [
               "Note 1 is not prime; 2 is prime. State the accepted convention.",
             ],
             answer: "(i) 1/8. (ii) 1/4.",
+          },
+          {
+            t: "diagram",
+            name: "urnTree",
+            caption: "Urn tree for 4 red and 6 blue balls. Each second-level fraction uses the reduced pool: 3/9, 6/9, 4/9, 5/9. The four leaf probabilities add to 1, which is your built-in check.",
           },
           {
             t: "example",
@@ -153,8 +178,71 @@ export const mathTopics: Topic[] = [
         ],
       },
       {
+        id: "probability-more",
+        title: "4. Counting, expected value and harder drills",
+        blocks: [
+          {
+            t: "formula",
+            text: "Permutation (order matters): nPr = n!/(n−r)!.\nCombination (order does not matter): nCr = n!/(r!(n−r)!).\nWith replacement: n^r choices. Without replacement: nPr choices.",
+            caption: "Ask yourself one question before every count: does swapping two chosen items give a new outcome? If yes, use permutations; if no, use combinations.",
+          },
+          {
+            t: "example",
+            title: "Committee: combination, not permutation",
+            q: "A committee of 3 is chosen from 10 people. In how many ways can this be done?",
+            steps: [
+              "The order of the three names does not create a different committee → combinations.",
+              "C(10,3) = 10!/(3!·7!) = (10·9·8)/(3·2·1) = 720/6 = 120.",
+              "If instead we chose a chair, a secretary and a treasurer (distinct roles), the count would be 10P3 = 10·9·8 = 720.",
+            ],
+            answer: "C(10,3) = 120 committees. With distinct roles it would be 720.",
+          },
+          {
+            t: "example",
+            title: "Exactly one ace — the factor of 2",
+            q: "Two cards are drawn without replacement. Find P(exactly one ace).",
+            steps: [
+              "Two cases: ace first or ace second.",
+              "Ace then non-ace: (4/52)(48/51). Non-ace then ace: (48/52)(4/51).",
+              "Add: 2 × (4/52)(48/51) = 384/2652 = 32/221.",
+              "Combination check: C(4,1)·C(48,1)/C(52,2) = (4·48)/1326 = 192/1326 = 32/221 ✓.",
+            ],
+            answer: "32/221 ≈ 0.145. Forgetting the two orders gives half of this, which is the classic error.",
+          },
+          {
+            t: "example",
+            title: "Expected value of the sum",
+            q: "Two fair dice are rolled and X is the sum. Find E[X] and Var(X).",
+            steps: [
+              "One die: E[D] = (1+2+3+4+5+6)/6 = 21/6 = 3.5.",
+              "E[X] = E[D₁] + E[D₂] = 7.",
+              "Var(D) = E[D²] − (E[D])² = 91/6 − 12.25 = 35/12.",
+              "The dice are independent, so Var(X) = 35/12 + 35/12 = 35/6 ≈ 5.833.",
+            ],
+            answer: "E[X] = 7 and Var(X) = 35/6. For a single die, Var = 35/12.",
+          },
+          {
+            t: "example",
+            title: "Counting the complement on three coins",
+            q: "Three fair coins are tossed. Find P(at least two heads).",
+            steps: [
+              "S has 2³ = 8 ordered outcomes: HHH, HHT, HTH, THH, HTT, THT, TTH, TTT.",
+              "At least two heads means exactly 2 or exactly 3: HHT, HTH, THH, HHH → 4 outcomes.",
+              "P = 4/8 = 1/2. Complement check: at most one head has H? 1 + 3 = 4 outcomes, also 1/2 ✓.",
+            ],
+            answer: "1/2. Notice that ‘exactly two heads’ alone would be 3/8, not 1/2.",
+          },
+          {
+            t: "note",
+            variant: "exam",
+            title: "The exam habit that prevents most lost marks",
+            text: "Write |S| first, then the favourable event as a set or a count, then substitute. For ‘at least one’, switch to the complement. For conditional probability, shrink the denominator to the given event. For independent combined experiments, multiply the separately counted favourables.",
+          },
+        ],
+      },
+      {
         id: "probability-qa",
-        title: "4. Possible probability questions",
+        title: "5. Possible probability questions",
         blocks: [
           {
             t: "qa",
@@ -266,6 +354,11 @@ export const mathTopics: Topic[] = [
             ],
           },
           {
+            t: "diagram",
+            name: "matrixWorkflow",
+            caption: "Dimensions decide everything. AB is 3×2 because 3 = 3 internally; BA is impossible because 2 ≠ 3. The diagram also marks the corrected second row of AB, [1, 1].",
+          },
+          {
             t: "matrix",
             label: "B (3 × 2)",
             rows: [
@@ -333,8 +426,62 @@ export const mathTopics: Topic[] = [
         ],
       },
       {
+        id: "matrix-more",
+        title: "3. A second inverse and a system",
+        blocks: [
+          {
+            t: "diagram",
+            name: "inversePipeline",
+            caption: "The inverse is a pipeline, not one formula: check square → determinant → cofactors → transpose → divide by det → verify A·A⁻¹ = I. If the determinant is 0, stop at stage 2.",
+          },
+          {
+            t: "example",
+            title: "A full 3×3 inverse from scratch",
+            q: "Find the inverse of D = [[2,0,1],[0,3,0],[1,0,2]].",
+            steps: [
+              "det D = 2(3·2 − 0·0) − 0 + 1(0·0 − 3·1) = 12 − 3 = 9.",
+              "Cofactors: C₁₁ = 6, C₁₂ = 0, C₁₃ = −3; C₂₁ = 0, C₂₂ = 3, C₂₃ = 0; C₃₁ = −3, C₃₂ = 0, C₃₃ = 6.",
+              "Cofactor matrix = [[6,0,−3],[0,3,0],[−3,0,6]]. Transpose (symmetric here) → adj D is the same.",
+              "D⁻¹ = adj D / 9 = [[2/3, 0, −1/3], [0, 1/3, 0], [−1/3, 0, 2/3]].",
+              "Check row 1 of D with columns of D⁻¹: (4/3 − 1/3, 0, −2/3 + 2/3) = (1,0,0) ✓.",
+            ],
+            answer: "D⁻¹ = (1/9)[[6,0,−3],[0,3,0],[−3,0,6]] = [[2/3,0,−1/3],[0,1/3,0],[−1/3,0,2/3]].",
+          },
+          {
+            t: "example",
+            title: "Solve a system with a 2×2 inverse",
+            q: "Solve 3x + y = 7 and x + 2y = 4 using matrices.",
+            steps: [
+              "A = [[3,1],[1,2]], det A = 6 − 1 = 5.",
+              "A⁻¹ = (1/5)[[2,−1],[−1,3]].",
+              "X = A⁻¹B = (1/5)[[2,−1],[−1,3]] · [7,4]ᵀ.",
+              "Numerator column 1: 2(7) − 1(4) = 10 → x = 10/5 = 2. Numerator column 2: −7 + 12 = 5 → y = 5/5 = 1.",
+              "Check: 3(2)+1 = 7 ✓; 2 + 2(1) = 4 ✓.",
+            ],
+            answer: "x = 2, y = 1.",
+          },
+          {
+            t: "example",
+            title: "Determinant and singularity",
+            q: "Find det A for A = [[2,4],[1,2]]. Does A have an inverse?",
+            steps: [
+              "det A = 2(2) − 4(1) = 4 − 4 = 0.",
+              "Row 2 is half of row 1, so the rows are linearly dependent.",
+              "A is singular; no inverse exists. Trying the formula would divide by zero.",
+            ],
+            answer: "det A = 0. The matrix is singular and has no inverse.",
+          },
+          {
+            t: "note",
+            variant: "prof",
+            title: "Marking pattern for a 15-mark inverse",
+            text: "A typical allocation: 2 marks for the condition, 4 for the determinant, 5 for the cofactor matrix, 2 for the adjugate/transpose, 2 for the final inverse with a verification. If you only write the answer, you can lose most of the marks even when it is correct.",
+          },
+        ],
+      },
+      {
         id: "matrices-qa",
-        title: "3. Possible matrix questions",
+        title: "4. Possible matrix questions",
         blocks: [
           {
             t: "qa",
@@ -494,8 +641,78 @@ export const mathTopics: Topic[] = [
         ],
       },
       {
+        id: "vector-more",
+        title: "3. More worked vector calculations",
+        blocks: [
+          {
+            t: "diagram",
+            name: "crossProduct3D",
+            caption: "The cross product is perpendicular to both input vectors. The shaded plane holds a and b; a × b rises out of it. Its magnitude equals the parallelogram area, so |a × b| is a length and the triangle is half of it.",
+          },
+          {
+            t: "diagram",
+            name: "dotAngle",
+            caption: "The dot product is a projection: |b| cos θ is the shadow of b on a. A negative dot means the angle is obtuse — the worked pair gives exactly 120°, not 60°.",
+          },
+          {
+            t: "example",
+            title: "An obtuse angle, step by step",
+            q: "Find the angle between A = î − 2ĵ + 3k̂ and B = 2î + 3ĵ − k̂.",
+            steps: [
+              "A·B = 1(2) + (−2)(3) + 3(−1) = 2 − 6 − 3 = −7.",
+              "|A| = √(1 + 4 + 9) = √14 and |B| = √(4 + 9 + 1) = √14.",
+              "cos θ = −7/(√14·√14) = −7/14 = −1/2.",
+              "θ = cos⁻¹(−1/2) = 120°. A negative dot product always gives an obtuse angle.",
+            ],
+            answer: "θ = 120°. The vectors are not perpendicular because the dot product is −7, not 0.",
+          },
+          {
+            t: "example",
+            title: "Cross product with the sign check",
+            q: "Find (2î + ĵ − k̂) × (î + 3ĵ + 2k̂) and the area of the parallelogram it defines.",
+            steps: [
+              "î-component: a₂b₃ − a₃b₂ = (1)(2) − (−1)(3) = 2 + 3 = 5.",
+              "ĵ-component: −(a₁b₃ − a₃b₁) = −[(2)(2) − (−1)(1)] = −(4 + 1) = −5.",
+              "k̂-component: a₁b₂ − a₂b₁ = (2)(3) − (1)(1) = 6 − 1 = 5.",
+              "A × B = 5î − 5ĵ + 5k̂. |A × B| = √(25 + 25 + 25) = √75 = 5√3.",
+              "Parallelogram area = 5√3; triangle area = 5√3/2.",
+            ],
+            answer: "A × B = 5î − 5ĵ + 5k̂; parallelogram area 5√3 ≈ 8.66; triangle area 5√3/2.",
+          },
+          {
+            t: "example",
+            title: "Projection and unit vector",
+            q: "Find the unit vector of A = î + 2ĵ + 2k̂ and the scalar projection of A on B = î + ĵ + k̂.",
+            steps: [
+              "|A| = √(1 + 4 + 4) = 3, so Â = (1/3)î + (2/3)ĵ + (2/3)k̂.",
+              "A·B = 1 + 2 + 2 = 5. |B| = √3.",
+              "Scalar projection of A on B = A·B/|B| = 5/√3 = 5√3/3.",
+              "Vector projection = (5/3)(î + ĵ + k̂).",
+            ],
+            answer: "Â = (1/3, 2/3, 2/3); scalar projection 5/√3; vector projection (5/3)(î + ĵ + k̂).",
+          },
+          {
+            t: "example",
+            title: "Area and triple product",
+            q: "Find the area of the parallelogram with sides (1,0,0) and (0,1,0), and decide whether (1,2,3), (2,1,0), (0,1,2) are coplanar.",
+            steps: [
+              "Cross product (1,0,0) × (0,1,0) = (0,0,1); area = |(0,0,1)| = 1.",
+              "(2,1,0) × (0,1,2) = (2, −4, 2). Dot with (1,2,3): 2 − 8 + 6 = 0.",
+              "A zero scalar triple product means the three vectors are coplanar.",
+            ],
+            answer: "Area = 1. The three vectors are coplanar (triple product 0).",
+          },
+          {
+            t: "note",
+            variant: "warn",
+            title: "Two errors that look harmless",
+            text: "First, writing |A|² = 62 but then saying |A| = 62 — the magnitude is √62. Second, dropping the minus in the ĵ-component of a cross product. Write the determinant line, then compute each component separately.",
+          },
+        ],
+      },
+      {
         id: "vectors-qa",
-        title: "3. Possible vector questions",
+        title: "4. Possible vector questions",
         blocks: [
           {
             t: "qa",
@@ -614,6 +831,11 @@ export const mathTopics: Topic[] = [
             text: `The **inverse function** f⁻¹ exists exactly when f is bijective. Composition: (f ∘ g)(x) = f(g(x)); the domain of f ∘ g also requires g(x) to be inside the domain of f.`,
           },
           {
+            t: "diagram",
+            name: "functionMap",
+            caption: "A mapping diagram makes injective and surjective visible. Two arrows land on b, so the function is not injective; d receives no arrow, so it is not surjective. A bijection would be a perfect one-to-one pairing.",
+          },
+          {
             t: "example",
             title: "Classify three functions",
             q: "For f: ℝ→ℝ, f(x)=2x+1; g: ℝ→ℝ, g(x)=x²; h: ℝ→[0,∞), h(x)=x², identify injective/surjective/bijective.",
@@ -645,8 +867,66 @@ export const mathTopics: Topic[] = [
         ],
       },
       {
+        id: "functions-more",
+        title: "3. Classification and composition drills",
+        blocks: [
+          {
+            t: "example",
+            title: "Classify from the domain and codomain",
+            q: "Classify f: ℕ → ℕ, f(x) = x + 1 as injective and/or surjective.",
+            steps: [
+              "Injective: x₁ + 1 = x₂ + 1 ⇒ x₁ = x₂. Passes.",
+              "Surjective depends on the convention for ℕ. If ℕ = {1,2,3,…}, the value 1 needs x = 0, which is not in ℕ. If ℕ includes 0, the value 0 has no pre-image. Either way, a value is missed.",
+              "So f is injective but not surjective. Taking ℤ → ℤ makes it bijective.",
+            ],
+            answer: "Injective, not surjective on ℕ → ℕ (the number 1 is never an output if ℕ starts at 1).",
+          },
+          {
+            t: "example",
+            title: "Composition is not commutative",
+            q: "For f(x) = x² + 1 and g(x) = 2x − 3, find (f∘g)(x) and (g∘f)(x).",
+            steps: [
+              "(f∘g)(x) = f(g(x)) = (2x − 3)² + 1 = 4x² − 12x + 10.",
+              "(g∘f)(x) = g(x² + 1) = 2(x² + 1) − 3 = 2x² − 1.",
+              "The expressions differ, so composition is not commutative. At x = 2: (f∘g)(2) = 2 and (g∘f)(2) = 7.",
+            ],
+            answer: "(f∘g)(x) = 4x² − 12x + 10; (g∘f)(x) = 2x² − 1. They are different functions.",
+          },
+          {
+            t: "example",
+            title: "Counting bijections",
+            q: "How many bijections are there from a 4-element set A to a 4-element set B?",
+            steps: [
+              "The first element of A can map to any of 4 elements of B.",
+              "The second has 3 remaining choices, then 2, then 1.",
+              "Total = 4·3·2·1 = 4! = 24.",
+              "This also counts the permutations of 4 objects; every permutation corresponds to one bijection.",
+            ],
+            answer: "4! = 24 bijections between two sets of size 4.",
+          },
+          {
+            t: "example",
+            title: "Inverse of a rational linear function",
+            q: "Find f⁻¹ for f: ℝ→ℝ, f(x) = (3x − 2)/5, and verify it.",
+            steps: [
+              "f is linear with a non-zero slope, hence bijective on ℝ.",
+              "Write y = (3x − 2)/5 → 5y = 3x − 2 → x = (5y + 2)/3.",
+              "So f⁻¹(y) = (5y + 2)/3.",
+              "Verify f(f⁻¹(x)) = (3·(5x+2)/3 − 2)/5 = ((5x + 2) − 2)/5 = x ✓.",
+            ],
+            answer: "f⁻¹(x) = (5x + 2)/3. Also f⁻¹(f(x)) = x.",
+          },
+          {
+            t: "note",
+            variant: "exam",
+            title: "A short answer template",
+            text: "‘Injective: suppose f(a)=f(b). Then … hence a=b. Surjective: let y be arbitrary in the codomain. Choose x = … Then f(x)=y. Therefore f is bijective, with inverse …’. This template covers almost every function marking scheme.",
+          },
+        ],
+      },
+      {
         id: "functions-qa",
-        title: "3. Possible function questions",
+        title: "4. Possible function questions",
         blocks: [
           {
             t: "qa",

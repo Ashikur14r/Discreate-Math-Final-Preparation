@@ -123,6 +123,11 @@ export const treeTopics: Topic[] = [
             ],
           },
           {
+            t: "diagram",
+            name: "traversalPaths",
+            caption: "The three sequences for the same 10-node tree, side by side. Notice the root: first in preorder, middle in inorder, last in postorder. That single rule is the whole method.",
+          },
+          {
             t: "steps",
             title: "Safe method for any traversal",
             items: [
@@ -385,6 +390,11 @@ export const treeTopics: Topic[] = [
           },
           { t: "diagram", name: "bstDeleted", caption: "After deleting M: P replaces M, and H stays P's left child. No other node changes." },
           {
+            t: "diagram",
+            name: "bstDeleteStages",
+            caption: "Deletion in three visible stages: M has two children, P is the inorder successor (leftmost in the right subtree), P replaces M, and the old P leaf disappears. The inorder result must stay sorted.",
+          },
+          {
             t: "note",
             variant: "tip",
             title: "Which successor?",
@@ -505,6 +515,11 @@ export const treeTopics: Topic[] = [
               ["Build heap", "Start at index ⌊n/2⌋ and sift down each node, moving backward to 1.", "O(n)"],
               ["Peek min/max", "Read the root.", "O(1)"],
             ],
+          },
+          {
+            t: "diagram",
+            name: "heapIndexMap",
+            caption: "The heap’s completeness is what makes the array formulas possible. With the root at index 1, parent(i) = ⌊i/2⌋ and the children sit at 2i and 2i + 1. Node 3 has children 6 and 7 — visible in both the tree and the array.",
           },
           {
             t: "note",

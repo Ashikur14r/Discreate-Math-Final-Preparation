@@ -232,11 +232,12 @@ export const paperSolutions: PaperSolution[] = [
           "New inorder = D, E, G, H, J, P, R, W, which is still sorted. The successor is larger than every key in M’s left subtree (H) and smaller than every key in its original right subtree; the BST rule holds.",
       },
     ],
+    diagram: "bstDeleteStages",
     final:
       "Final BST before deletion: J with left D(·, G(E, M(H,P))) and right R(·,W). Delete M (two children) → replace by inorder successor P, keeping H as P’s left child. Final: J(D(·, G(E, P(H,·))), R(·, W)).",
     professor:
       "The alternative predecessor method (replace M by H and attach P as H’s right child) is also correct if named. Do not combine both methods. Show the before-and-after drawings — the question awards the reconstruction, not only the insertion table.",
-    diagram: "bstDeleted",
+    diagramAfter: "bstDeleted",
   },
   {
     id: "q3a",
@@ -396,6 +397,7 @@ export const paperSolutions: PaperSolution[] = [
           "If the question means K and Q of the same suit, there are only 4 favourable pairs → 4/66 = 2/33. State the interpretation clearly.",
       },
     ],
+    diagram: "probTreeCards",
     final: "P(King–Queen pair | both cards are face cards) = 16/66 = 8/33 ≈ 0.242. Same-suit reading: 2/33.",
     professor:
       "The singular wording is a printing issue. The standard solution conditions on both draws being face cards. If the teacher intended ‘draw one card; find P(K or Q | face)’, the answer would be 8/12 = 2/3 — not a ‘pair’. Write your assumption; the checked pair probability is 8/33.",
@@ -688,6 +690,7 @@ export const paperSolutions: PaperSolution[] = [
           "Counts for X = 2…12: 1,2,3,4,5,6,5,4,3,2,1. Probabilities are those counts over 36. E[X] = 7 by symmetry.",
       },
     ],
+    diagram: "diceSumGrid",
     final:
       "X(i,j) = i+j is a discrete random variable. Event {X < 7} contains 15 of the 36 outcomes, so P(X < 7) = 15/36 = 5/12 ≈ 0.4167.",
     professor:
@@ -739,6 +742,7 @@ export const paperSolutions: PaperSolution[] = [
           "The coin experiment and the die roll are independent, so P(HH and odd) = P(HH)·P(odd) = (1/4)(1/2) = 1/8. Likewise (1/2)(1/2) = 1/4.",
       },
     ],
+    diagram: "probTreeCoins",
     final: "(i) 3/24 = 1/8. (ii) 6/24 = 1/4.",
     professor:
       "List the prime faces explicitly. A common error is treating 1 as prime, giving 2×4=8 → 1/3. Both coin and die events are independent here; the product rule is a legitimate alternative check.",

@@ -14,7 +14,19 @@ export type DiagramName =
   | "euler"
   | "hamilton"
   | "treeVsGraph"
-  | "inverseSteps";
+  | "probTreeCards"
+  | "probTreeCoins"
+  | "diceSumGrid"
+  | "vennKingHeart"
+  | "urnTree"
+  | "matrixWorkflow"
+  | "inversePipeline"
+  | "crossProduct3D"
+  | "dotAngle"
+  | "functionMap"
+  | "bstDeleteStages"
+  | "traversalPaths"
+  | "heapIndexMap";
 
 export type Block =
   | { t: "p"; text: string }

@@ -52,7 +52,7 @@ export default function TopicsPage() {
             <span className="grid h-6 w-6 place-items-center rounded-md bg-forest text-[#f7f3e8]">
               <Icon name="checklist" size={12} />
             </span>
-            <span className="text-[11px] font-bold text-ink">{masteredTopics.length}/9 mastered</span>
+            <span className="text-[13.5px] font-bold text-ink">{masteredTopics.length}/9 mastered</span>
             <span className="w-16"><Meter value={(masteredTopics.length / 9) * 100} /></span>
           </div>
         }
@@ -65,13 +65,13 @@ export default function TopicsPage() {
               key={u}
               type="button"
               onClick={() => setUnit(u)}
-              className={cn("rounded-lg px-3 py-1.5 text-[11px] font-bold transition-all sm:px-4", unit === u ? "bg-forest text-[#f7f3e8]" : "text-muted hover:text-ink")}
+              className={cn("rounded-lg px-3 py-1.5 text-[13.5px] font-bold transition-all sm:px-4", unit === u ? "bg-forest text-[#f7f3e8]" : "text-muted hover:text-ink")}
             >
               {u === "All" ? "All topics" : u}
             </button>
           ))}
         </div>
-        <p className="text-[10.5px] leading-relaxed text-muted">
+        <p className="text-[13px] leading-relaxed text-muted">
           <span className="font-bold text-ink">Priority:</span> Must-do first · High next · Medium for the final sweep
         </p>
       </div>
@@ -88,12 +88,12 @@ export default function TopicsPage() {
               )}
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="font-mono text-[10px] font-bold text-gold">{String(topics.findIndex((t) => t.id === topic.id) + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-[12.5px] font-bold text-gold">{String(topics.findIndex((t) => t.id === topic.id) + 1).padStart(2, "0")}</span>
                 <div className="flex flex-wrap items-center justify-end gap-1.5">
-                  <Badge tone={topic.priority === "Must-do" ? "forest" : topic.priority === "High" ? "gold" : "neutral"} className="px-2 py-0.5 text-[8px]">
+                  <Badge tone={topic.priority === "Must-do" ? "forest" : topic.priority === "High" ? "gold" : "neutral"} className="px-2 py-0.5 text-[11px]">
                     {topic.priority}
                   </Badge>
-                  <Badge tone="neutral" className="px-2 py-0.5 text-[8px]">{topic.expectedMarks}</Badge>
+                  <Badge tone="neutral" className="px-2 py-0.5 text-[11px]">{topic.expectedMarks}</Badge>
                 </div>
               </div>
               <div className="mt-3 flex items-start gap-3">
@@ -101,31 +101,31 @@ export default function TopicsPage() {
                   <Icon name={icons[topic.id] ?? "book"} size={19} />
                 </span>
                 <div>
-                  <p className="text-[9px] font-extrabold uppercase tracking-[0.13em] text-muted">{topic.kicker}</p>
+                  <p className="text-[11.5px] font-extrabold uppercase tracking-[0.13em] text-muted">{topic.kicker}</p>
                   <h2 className="display mt-0.5 text-[1.25rem] font-semibold leading-tight text-ink">{topic.title}</h2>
                 </div>
               </div>
-              <p className="mt-3 flex-1 text-[12px] leading-relaxed text-muted">{topic.summary}</p>
+              <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-muted">{topic.summary}</p>
               <div className="mt-3 flex flex-wrap gap-1">
                 {topic.sections.slice(0, 3).map((s) => (
-                  <span key={s.id} className="rounded bg-paper px-1.5 py-0.5 text-[9px] font-semibold text-ink-soft">
+                  <span key={s.id} className="rounded bg-paper px-1.5 py-0.5 text-[11.5px] font-semibold text-ink-soft">
                     {s.title.replace(/^\d+\.\s*/, "")}
                   </span>
                 ))}
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-line-soft pt-3">
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-muted">
+                <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-muted">
                   <Icon name="clock" size={10} /> {topic.hours} h · {topic.sections.length} sections
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => toggleTopic(topic.id)}
-                    className={cn("rounded-full border px-2.5 py-1 text-[9.5px] font-bold", mastered ? "border-forest bg-forest text-[#f7f3e8]" : "border-line text-muted hover:border-forest/30 hover:text-forest")}
+                    className={cn("rounded-full border px-2.5 py-1 text-[12px] font-bold", mastered ? "border-forest bg-forest text-[#f7f3e8]" : "border-line text-muted hover:border-forest/30 hover:text-forest")}
                   >
                     {mastered ? "Mastered ✓" : "Mark mastered"}
                   </button>
-                  <Link to={`/topics/${topic.id}`} className="inline-flex items-center gap-1 rounded-full bg-forest px-3 py-1.5 text-[10px] font-bold text-[#f7f3e8] transition-colors hover:bg-forest-deep">
+                  <Link to={`/topics/${topic.id}`} className="inline-flex items-center gap-1 rounded-full bg-forest px-3 py-1.5 text-[12.5px] font-bold text-[#f7f3e8] transition-colors hover:bg-forest-deep">
                     Read <Icon name="arrow" size={11} />
                   </Link>
                 </div>
@@ -145,7 +145,7 @@ export default function TopicsPage() {
         </div>
         <div className="grid gap-x-6 gap-y-2 px-5 py-4 sm:grid-cols-2">
           {suggestionChecks.map((c) => (
-            <p key={c} className="flex items-start gap-2 text-[11.5px] leading-relaxed text-ink-soft">
+            <p key={c} className="flex items-start gap-2 text-[14px] leading-relaxed text-ink-soft">
               <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-sage text-forest">
                 <Icon name="checklist" size={9} />
               </span>
@@ -153,7 +153,7 @@ export default function TopicsPage() {
             </p>
           ))}
         </div>
-        <p className="border-t border-line-soft bg-[#fbf8f0] px-5 py-3 text-[10.5px] leading-relaxed text-muted">
+        <p className="border-t border-line-soft bg-[#fbf8f0] px-5 py-3 text-[13px] leading-relaxed text-muted">
           The note also says function is a likely common area and that heaps can be prioritised last if time is short. Our recommendation: heaps still appear in the printed paper, so learn the recognition + rebuild method even if you skip deeper heap proofs.
         </p>
       </section>

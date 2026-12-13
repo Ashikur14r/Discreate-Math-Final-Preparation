@@ -350,6 +350,11 @@ export const graphTopics: Topic[] = [
           },
           { t: "diagram", name: "kruskal", caption: "Fig 8(a) redrawn with 9 vertices. Kruskal works from the cheapest edge upward." },
           {
+            t: "diagram",
+            name: "kruskal",
+            caption: "Read the weights off this redrawn Fig 8(a). Kruskal scans from the cheapest edge upward; the next diagram shows which eight edges survive.",
+          },
+          {
             t: "table",
             head: ["Order", "Edge", "Weight", "End sets / check", "Decision"],
             rows: [
